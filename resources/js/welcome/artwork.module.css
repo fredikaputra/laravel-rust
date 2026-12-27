@@ -1,0 +1,65 @@
+.root {
+    position: absolute;
+    inset: 0;
+    background-color: #232321;
+}
+
+.glow {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 52% 46%, rgba(255, 255, 248, 0.08) 0%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+.noise {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow: hidden;
+    mix-blend-mode: overlay;
+    opacity: 0.75;
+}
+
+.svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.oxide {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.9);
+    opacity: 0;
+    transition:
+        opacity 500ms ease-out,
+        transform 500ms ease-out;
+}
+
+.oxygen {
+    transform: translate(var(--from-x), var(--from-y));
+    opacity: 0;
+    transition:
+        transform 500ms ease-out,
+        opacity 500ms ease-out;
+}
+
+:global(.welcome-card:hover) .oxide {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+:global(.welcome-card:hover) .oxygen {
+    transform: translate(0, 0);
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .oxide,
+    .oxygen {
+        transition: none;
+    }
+}
